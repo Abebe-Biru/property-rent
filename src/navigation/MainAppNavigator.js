@@ -34,6 +34,7 @@ import PaymentHistoryReport from '../screens/reports/PaymentHistoryReport';
 import WorkingHoursReport from '../screens/reports/WorkingHoursReport';
 import AdminDashboardScreen from '../screens/admin/AdminDashboardScreen';
 import UserManagementScreen from '../screens/admin/UserManagementScreen';
+import AdminGuideScreen from '../screens/admin/AdminGuideScreen';
 
 // Import role utility functions
 import { isAdmin, isLessee, isLessor } from '../utils/roleUtils';
@@ -261,6 +262,11 @@ function AdminDashboardStack() {
         component={AdminDashboardScreen} 
         options={{ headerShown: false }} 
       />
+      <Stack.Screen 
+        name="AdminGuide" 
+        component={AdminGuideScreen} 
+        options={{ headerShown: false }} 
+      />
     </Stack.Navigator>
   );
 }
@@ -288,6 +294,8 @@ function CustomerTabNavigator() {
           
           if (route.name === 'HomeTab') {
             iconName = 'home';
+          } else if (route.name === 'AddPropertyTab') {
+            iconName = 'plus-circle';
           } else if (route.name === 'PropertiesTab') {
             iconName = 'view-list';
           } else if (route.name === 'ProfileTab') {
@@ -335,6 +343,14 @@ function CustomerTabNavigator() {
         options={{ 
           title: 'Home',
           tabBarTestID: 'home-tab'
+        }} 
+      />
+      <Tab.Screen 
+        name="AddPropertyTab" 
+        component={AddPropertyStack} 
+        options={{ 
+          title: 'Add Property',
+          tabBarTestID: 'add-property-tab'
         }} 
       />
       <Tab.Screen 
@@ -405,7 +421,7 @@ function CustomerTabNavigator() {
   );
 }
 
-// Admin Tab Navigator
+// Admin Tab Navigator - Simplified for admin-only functionality
 function AdminTabNavigator() {
   return (
     <Tab.Navigator

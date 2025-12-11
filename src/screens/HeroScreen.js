@@ -79,6 +79,24 @@ const HeroScreen = ({ navigation }) => {
     console.log('Renting property:', property.name);
   };
 
+  const handleRentProperties = () => {
+    // Navigate to properties list
+    if (navigation && navigation.navigate) {
+      navigation.navigate('PropertiesTab', {
+        screen: 'Properties'
+      });
+    }
+  };
+
+  const handleProvideProperties = () => {
+    // Navigate to add property screen
+    if (navigation && navigation.navigate) {
+      navigation.navigate('MainApp', {
+        screen: 'AddPropertyTab'
+      });
+    }
+  };
+
   const translateY1 = floatingAnim1.interpolate({
     inputRange: [0, 1],
     outputRange: [0, -20],
@@ -174,6 +192,24 @@ const HeroScreen = ({ navigation }) => {
           >
             <Text style={styles.loginButtonText}>Login / Register</Text>
           </TouchableOpacity>
+        )}
+        
+        {/* Action Buttons - shown when authenticated */}
+        {isAuthenticated && (
+          <View style={styles.actionButtonsContainer}>
+            <TouchableOpacity 
+              style={[styles.actionButton, styles.rentButton]}
+              onPress={handleRentProperties}
+            >
+              <Text style={styles.actionButtonText}>Rent Properties</Text>
+            </TouchableOpacity>
+            <TouchableOpacity 
+              style={[styles.actionButton, styles.provideButton]}
+              onPress={handleProvideProperties}
+            >
+              <Text style={styles.actionButtonText}>Provide Properties</Text>
+            </TouchableOpacity>
+          </View>
         )}
         
         {/* Property Images */}
@@ -331,6 +367,42 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     color: colors.primary,
+  },
+  actionButtonsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginBottom: 30,
+  },
+  actionButton: {
+    flex: 1,
+    paddingVertical: 15,
+    borderRadius: 30,
+    alignItems: 'center',
+    marginHorizontal: 10,
+    elevation: 5,
+    shadowColor: colors.black,
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.2,
+    shadowRadius: 15,
+  },
+  rentButton: {
+    backgroundColor: colors.white,
+  },
+  provideButton: {
+    backgroundColor: 'rgba(255, 255, 255, 0.3)',
+    borderWidth: 2,
+    borderColor: colors.white,
+  },
+  actionButtonText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  rentButtonText: {
+    color: colors.primary,
+  },
+  provideButtonText: {
+    color: colors.white,
   },
   propertyImages: {
     flexDirection: 'row',

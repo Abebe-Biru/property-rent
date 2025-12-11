@@ -9,6 +9,7 @@ import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import colors from '../../themes/colors';
 import PropertyCard from '../../components/ui/PropertyCard';
+import HomeButton from '../../components/ui/HomeButton';
 
 const PropertiesScreen = () => {
   const navigation = useNavigation();
@@ -25,6 +26,7 @@ const PropertiesScreen = () => {
 
   return (
     <ScrollView style={styles.container}>
+      <HomeButton />
       {/* Properties Header */}
       <View style={styles.header}>
         <Text style={styles.title}>Available Properties</Text>
@@ -55,6 +57,7 @@ const styles = StyleSheet.create({
   header: {
     alignItems: 'center',
     marginVertical: 20,
+    marginTop: 80, // Add extra margin to account for the home button
   },
   title: {
     fontSize: 24,

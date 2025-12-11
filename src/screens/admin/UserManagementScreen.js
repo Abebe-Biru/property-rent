@@ -14,6 +14,7 @@ import { IconButton } from 'react-native-paper';
 import colors from '../../themes/colors';
 import AdminProtectedRoute from '../../components/admin/AdminProtectedRoute';
 import { getAllUsers, updateUserRole, deleteUser } from '../../services/adminService';
+import HomeButton from '../../components/ui/HomeButton';
 
 const UserManagementScreen = () => {
   const navigation = useNavigation();
@@ -128,6 +129,7 @@ const UserManagementScreen = () => {
   return (
     <AdminProtectedRoute>
       <ScrollView style={styles.container}>
+        <HomeButton />
         {/* Header */}
         <View style={styles.header}>
           <Text style={styles.headerTitle}>User Management</Text>
@@ -179,7 +181,7 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: colors.primary,
     padding: 20,
-    paddingTop: 40,
+    paddingTop: 80, // Add extra padding to account for the home button
   },
   headerTitle: {
     fontSize: 24,
@@ -223,6 +225,7 @@ const styles = StyleSheet.create({
   },
   listContainer: {
     padding: 20,
+    paddingTop: 40, // Add extra padding to account for the home button
   },
   userCard: {
     backgroundColor: colors.white,

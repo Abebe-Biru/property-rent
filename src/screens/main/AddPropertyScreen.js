@@ -4,7 +4,6 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  TouchableOpacity,
   TextInput,
 } from 'react-native';
 import { useDispatch } from 'react-redux';
@@ -13,6 +12,7 @@ import { IconButton } from 'react-native-paper';
 import colors from '../../themes/colors';
 import CustomButton from '../../components/ui/CustomButton';
 import { addProperty } from '../../store/slices/propertiesSlice';
+import HomeButton from '../../components/ui/HomeButton';
 
 const AddPropertyScreen = () => {
   const navigation = useNavigation();
@@ -72,17 +72,7 @@ const AddPropertyScreen = () => {
 
   return (
     <ScrollView style={styles.container}>
-      {/* Back Button */}
-      <TouchableOpacity 
-        style={styles.backButton}
-        onPress={() => navigation.goBack()}
-      >
-        <IconButton 
-          icon="arrow-left" 
-          size={24} 
-          iconColor={colors.white} 
-        />
-      </TouchableOpacity>
+      <HomeButton />
       
       {/* Screen Header */}
       <Text style={styles.sectionTitle}>Add New Property for Rent</Text>
@@ -116,7 +106,7 @@ const AddPropertyScreen = () => {
         {/* Upload Area */}
         <View style={styles.formGroup}>
           <Text style={styles.label}>Upload Images</Text>
-          <TouchableOpacity 
+          <View 
             style={styles.uploadArea}
             onPress={() => alert('In a real app, this would open a file picker for image uploads.')}
           >
@@ -131,7 +121,7 @@ const AddPropertyScreen = () => {
               onPress={() => alert('In a real app, this would open a file picker for image uploads.')}
               style={styles.browseButton}
             />
-          </TouchableOpacity>
+          </View>
         </View>
         
         {/* Description */}
@@ -202,29 +192,13 @@ const styles = StyleSheet.create({
     marginTop: 70,
     padding: 20,
   },
-  backButton: {
-    position: 'absolute',
-    top: 20,
-    left: 20,
-    backgroundColor: colors.primary,
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 10,
-    elevation: 5,
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 5,
-  },
   sectionTitle: {
     fontSize: 20,
     fontWeight: 'bold',
     color: colors.text,
     marginVertical: 20,
     textAlign: 'center',
+    marginTop: 80, // Add extra margin to account for the home button
   },
   formContainer: {
     backgroundColor: colors.white,

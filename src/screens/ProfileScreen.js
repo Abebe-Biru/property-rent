@@ -10,6 +10,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { clearUser } from '../store/slices/userSlice';
 import colors from '../themes/colors';
 import { IconButton } from 'react-native-paper';
+import HomeButton from '../components/ui/HomeButton';
 
 const ProfileScreen = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -37,6 +38,7 @@ const ProfileScreen = ({ navigation }) => {
 
   return (
     <ScrollView style={styles.container}>
+      <HomeButton />
       <View style={styles.header}>
         <View style={[styles.avatar, { backgroundColor: colors.primary }]}>
           <Text style={styles.avatarText}>{displayAvatar}</Text>
@@ -100,6 +102,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 40,
     backgroundColor: colors.primary,
+    paddingTop: 100, // Add extra padding to account for the home button
   },
   avatar: {
     width: 100,

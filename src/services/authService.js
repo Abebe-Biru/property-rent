@@ -13,24 +13,31 @@ const USER_ROLES = {
 const USERS_KEY = 'users';
 const CURRENT_USER_KEY = 'currentUser';
 
-// Initialize with some sample users
+// Initialize with some sample users including an admin
 const initializeUsers = async () => {
   try {
-    const usersJson = await AsyncStorage.getItem(USERS_KEY);
-    if (!usersJson) {
-      const initialUsers = {
-        'demo@example.com': {
-          id: 1,
-          email: 'demo@example.com',
-          password: 'demo123', // In a real app, this would be hashed
-          fullName: 'Demo User',
-          avatar: 'DU',
-          memberSince: 'May 2023',
-          role: 'Lessee'
-        }
-      };
-      await AsyncStorage.setItem(USERS_KEY, JSON.stringify(initialUsers));
-    }
+    // Force reinitialize users for demo purposes
+    const initialUsers = {
+      'demo@example.com': {
+        id: 1,
+        email: 'demo@example.com',
+        password: 'demo123', // In a real app, this would be hashed
+        fullName: 'Demo User',
+        avatar: 'DU',
+        memberSince: 'May 2023',
+        role: 'Lessee'
+      },
+      'admin@example.com': {
+        id: 2,
+        email: 'admin@example.com',
+        password: 'admin123', // In a real app, this would be hashed
+        fullName: 'Admin User',
+        avatar: 'AU',
+        memberSince: 'January 2023',
+        role: 'Admin'
+      }
+    };
+    await AsyncStorage.setItem(USERS_KEY, JSON.stringify(initialUsers));
   } catch (error) {
     console.error('Error initializing users:', error);
   }

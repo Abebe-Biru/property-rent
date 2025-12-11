@@ -12,6 +12,7 @@ import { useNavigation } from '@react-navigation/native';
 import { IconButton } from 'react-native-paper';
 import colors from '../../themes/colors';
 import { fetchPayments } from '../../store/slices/paymentsSlice';
+import HomeButton from '../../components/ui/HomeButton';
 
 const PaymentListScreen = () => {
   const navigation = useNavigation();
@@ -77,6 +78,7 @@ const PaymentListScreen = () => {
 
   return (
     <ScrollView style={styles.container}>
+      <HomeButton />
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Payments</Text>
@@ -114,6 +116,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 20,
     backgroundColor: colors.primary,
+    paddingTop: 80, // Add extra padding to account for the home button
   },
   headerTitle: {
     fontSize: 24,
@@ -122,6 +125,7 @@ const styles = StyleSheet.create({
   },
   listContainer: {
     padding: 20,
+    paddingTop: 40, // Add extra padding to account for the home button
   },
   loadingContainer: {
     flex: 1,

@@ -10,6 +10,7 @@ import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { IconButton } from 'react-native-paper';
 import colors from '../../themes/colors';
+import HomeButton from '../../components/ui/HomeButton';
 
 const AdminDashboardScreen = () => {
   const navigation = useNavigation();
@@ -82,6 +83,14 @@ const AdminDashboardScreen = () => {
       icon: 'clipboard-list',
       screen: 'ProfileTab',
       params: { screen: 'AuditLog' }
+    },
+    {
+      id: 'guide',
+      title: 'Admin Guide',
+      description: 'Learn how to use admin features',
+      icon: 'help-circle',
+      screen: 'AdminDashboardTab',
+      params: { screen: 'AdminGuide' }
     }
   ];
 
@@ -91,6 +100,7 @@ const AdminDashboardScreen = () => {
 
   return (
     <ScrollView style={styles.container}>
+      <HomeButton />
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Admin Dashboard</Text>
@@ -163,7 +173,8 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: colors.primary,
     padding: 20,
-    paddingTop: 40,
+    paddingTop: 80, // Add extra padding to account for the home button
+    paddingBottom: 30,
   },
   headerTitle: {
     fontSize: 24,
@@ -195,7 +206,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   statValue: {
-    fontSize: 24,
+    fontSize: 18,
     fontWeight: 'bold',
     color: colors.primary,
   },

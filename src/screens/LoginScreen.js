@@ -19,7 +19,6 @@ const LoginScreen = ({ navigation }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [role, setRole] = useState(USER_ROLES.LESSEE); // Default role
   const [isLogin, setIsLogin] = useState(true); // Toggle between login and register
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
@@ -66,7 +65,8 @@ const LoginScreen = ({ navigation }) => {
       }
       
       try {
-        const result = await registerUser({ email, password, fullName, role });
+        // For simplicity, all new users are registered as Lessees
+        const result = await registerUser({ email, password, fullName, role: USER_ROLES.LESSEE });
         if (result.success) {
           // Ensure consistent user data structure
           const userData = {
@@ -142,27 +142,6 @@ const LoginScreen = ({ navigation }) => {
                 secureTextEntry
               />
             </View>
-            
-          )}
-          
-          {!isLogin && (
-            <View style={styles.inputGroup}>
-              <Text style={styles.label}>Role</Text>
-              <View style={styles.roleContainer}>
-                <TouchableOpacity 
-                  style={[styles.roleButton, role === USER_ROLES.LESSEE && styles.selectedRole]}
-                  onPress={() => setRole(USER_ROLES.LESSEE)}
-                >
-                  <Text style={[styles.roleText, role === USER_ROLES.LESSEE && styles.selectedRoleText]}>Lessee</Text>
-                </TouchableOpacity>
-                <TouchableOpacity 
-                  style={[styles.roleButton, role === USER_ROLES.LESSOR && styles.selectedRole]}
-                  onPress={() => setRole(USER_ROLES.LESSOR)}
-                >
-                  <Text style={[styles.roleText, role === USER_ROLES.LESSOR && styles.selectedRoleText]}>Lessor</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
           )}
 
           {/* Submit Button - Made more prominent */}
@@ -193,7 +172,6 @@ const LoginScreen = ({ navigation }) => {
               setEmail('');
               setPassword('');
               setConfirmPassword('');
-              setRole(USER_ROLES.LESSEE); // Reset to default role
             }}
           >
             <Text style={styles.toggleText}>
@@ -326,33 +304,6 @@ const styles = StyleSheet.create({
   guestText: {
     color: colors.primary,
     fontSize: 16,
-    fontWeight: 'bold',
-  },
-  roleContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 10,
-  },
-  roleButton: {
-    flex: 1,
-    padding: 15,
-    borderRadius: 10,
-    alignItems: 'center',
-    marginHorizontal: 5,
-    borderWidth: 1,
-    borderColor: '#ddd',
-    backgroundColor: '#fafafa',
-  },
-  selectedRole: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
-  },
-  roleText: {
-    fontSize: 16,
-    color: colors.text,
-  },
-  selectedRoleText: {
-    color: colors.white,
     fontWeight: 'bold',
   },
 });
