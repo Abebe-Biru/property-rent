@@ -66,6 +66,24 @@ function HomeStack() {
   );
 }
 
+// Properties Stack (Direct access to Properties)
+function PropertiesStack() {
+  return (
+    <Stack.Navigator>
+      <Stack.Screen 
+        name="Properties" 
+        component={PropertiesScreen} 
+        options={{ headerShown: false }} 
+      />
+      <Stack.Screen 
+        name="PropertyDetails" 
+        component={PropertyDetailsScreen} 
+        options={{ headerShown: false }} 
+      />
+    </Stack.Navigator>
+  );
+}
+
 // Add Property Stack
 function AddPropertyStack() {
   return (
@@ -300,18 +318,6 @@ function CustomerTabNavigator() {
             iconName = 'view-list';
           } else if (route.name === 'ProfileTab') {
             iconName = 'account';
-          } else if (route.name === 'ContractsTab') {
-            iconName = 'file-document';
-          } else if (route.name === 'PaymentsTab') {
-            iconName = 'currency-usd';
-          } else if (route.name === 'MachineryTab') {
-            iconName = 'tools';
-          } else if (route.name === 'InsuranceTab') {
-            iconName = 'shield-check';
-          } else if (route.name === 'DisputesTab') {
-            iconName = 'alert-circle';
-          } else if (route.name === 'NotificationsTab') {
-            iconName = 'bell';
           }
           
           return (
@@ -355,7 +361,7 @@ function CustomerTabNavigator() {
       />
       <Tab.Screen 
         name="PropertiesTab" 
-        component={HomeStack} 
+        component={PropertiesStack} 
         options={{ 
           title: 'Properties',
           tabBarTestID: 'properties-tab'
@@ -367,54 +373,6 @@ function CustomerTabNavigator() {
         options={{ 
           title: 'Profile',
           tabBarTestID: 'profile-tab'
-        }} 
-      />
-      <Tab.Screen 
-        name="ContractsTab" 
-        component={ContractsStack} 
-        options={{ 
-          title: 'Contracts',
-          tabBarTestID: 'contracts-tab'
-        }} 
-      />
-      <Tab.Screen 
-        name="PaymentsTab" 
-        component={PaymentsStack} 
-        options={{ 
-          title: 'Payments',
-          tabBarTestID: 'payments-tab'
-        }} 
-      />
-      <Tab.Screen 
-        name="MachineryTab" 
-        component={MachineryStack} 
-        options={{ 
-          title: 'Machinery',
-          tabBarTestID: 'machinery-tab'
-        }} 
-      />
-      <Tab.Screen 
-        name="InsuranceTab" 
-        component={InsuranceStack} 
-        options={{ 
-          title: 'Insurance',
-          tabBarTestID: 'insurance-tab'
-        }} 
-      />
-      <Tab.Screen 
-        name="DisputesTab" 
-        component={DisputesStack} 
-        options={{ 
-          title: 'Disputes',
-          tabBarTestID: 'disputes-tab'
-        }} 
-      />
-      <Tab.Screen 
-        name="NotificationsTab" 
-        component={NotificationsStack} 
-        options={{ 
-          title: 'Notifications',
-          tabBarTestID: 'notifications-tab'
         }} 
       />
     </Tab.Navigator>
@@ -441,10 +399,6 @@ function AdminTabNavigator() {
             iconName = 'currency-usd';
           } else if (route.name === 'MachineryTab') {
             iconName = 'tools';
-          } else if (route.name === 'InsuranceTab') {
-            iconName = 'shield-check';
-          } else if (route.name === 'DisputesTab') {
-            iconName = 'alert-circle';
           } else if (route.name === 'NotificationsTab') {
             iconName = 'bell';
           } else if (route.name === 'ReportsTab') {
@@ -486,7 +440,7 @@ function AdminTabNavigator() {
       />
       <Tab.Screen 
         name="PropertiesTab" 
-        component={HomeStack} 
+        component={PropertiesStack} 
         options={{ 
           title: 'Properties',
           tabBarTestID: 'properties-tab'
@@ -522,22 +476,6 @@ function AdminTabNavigator() {
         options={{ 
           title: 'Machinery',
           tabBarTestID: 'machinery-tab'
-        }} 
-      />
-      <Tab.Screen 
-        name="InsuranceTab" 
-        component={InsuranceStack} 
-        options={{ 
-          title: 'Insurance',
-          tabBarTestID: 'insurance-tab'
-        }} 
-      />
-      <Tab.Screen 
-        name="DisputesTab" 
-        component={DisputesStack} 
-        options={{ 
-          title: 'Disputes',
-          tabBarTestID: 'disputes-tab'
         }} 
       />
       <Tab.Screen 

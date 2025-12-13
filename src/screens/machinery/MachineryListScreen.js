@@ -73,6 +73,18 @@ const MachineryListScreen = () => {
   return (
     <ScrollView style={styles.container}>
       <HomeButton />
+      {/* Back Button */}
+      <TouchableOpacity 
+        style={styles.backButton}
+        onPress={() => navigation.goBack()}
+      >
+        <IconButton 
+          icon="arrow-left" 
+          size={24} 
+          iconColor={colors.white} 
+        />
+      </TouchableOpacity>
+      
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Machinery</Text>
@@ -103,6 +115,14 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
+  },
+  backButton: {
+    position: 'absolute',
+    top: 40,
+    left: 20,
+    backgroundColor: 'rgba(0, 0, 0, 0.3)',
+    borderRadius: 20,
+    zIndex: 100,
   },
   header: {
     flexDirection: 'row',
